@@ -1,0 +1,25 @@
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+src/*.settings.json
+# Generated and machine-local files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+tests/results/
+*.bak*
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+# Production models and unrelated design assets are kept separately
+*.3dm
+*.3dmbak
+*.zip
+*.d5a

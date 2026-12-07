@@ -1,0 +1,50 @@
+BÀN GIAO DỰ ÁN MH RHINO VORONOI
+Ngày đóng gói: 07/12/2026. Người dùng trao đổi bằng tiếng Việt.
+
+MỤC TIÊU
+Bóc các module Voronoi thành chi tiết tấm để cắt/hàn trong Rhino. Người dùng cần chuyển code và bối cảnh sang máy khác. Đã đồng ý repo riêng tư mh-rhino-voronoi; không dùng repo hmh (trước đây chỉ chứa hiệu ứng trái tim HTML).
+
+CODE HIỆN TẠI
+- src/MHBocVoronoi5Mat.py: VERSION 2.10, module 5 mặt dạng vòng; là trọng tâm các sửa lỗi gần nhất.
+- src/MHBocVoronoi.py: VERSION 1.15, công cụ riêng. Không sửa nhầm sang bản này.
+- Mã Python theo kiểu Rhino/IronPython, có import System, Rhino, scriptcontext. Cần kiểm tra trên Rhino; không thể chạy hình học bằng Python thuần.
+- Thư mục cài cũ: D:\MANH HUNG\LINH TINH\ISO RHINO BOC TACH\py\tron; bản 1.15 nằm trong thư mục py cha. Chỉ là thông tin lịch sử, không hardcode lại đường dẫn vào code mới.
+
+YÊU CẦU ĐÃ THỐNG NHẤT
+1. Tìm một mặt phẳng cắt chung xuyên cả module; chia khối gốc thành hai nửa trước, rebuild rồi trải. Hai đường chia trên đáy phải nằm trên cùng một đường thẳng. Không chia từng mặt theo các đường tham số độc lập.
+2. Đáy D lấy biên ngoài thấp của NGOAI và biên trong thấp của TRONG/LED, chiếu xuống mặt phẳng đáy để tạo dải phẳng. Đường đánh dấu là biên của dải đứng 18 mm DAI, không phải đường tâm dải.
+3. Giữ lỗ vít/lỗ khoét. Bán kính lỗ khoét đã chọn 5 mm (khoảng cách tâm tới biên 10 mm). Có tùy chọn tách đôi đáy; giữ đánh dấu điểm chia.
+4. Cho phép trải gần đúng nếu người dùng bật ChoPhepGanDung, kể cả lệch diện tích >1%; báo rõ sai lệch ở command. Không thêm % hoặc ~ vào nhãn chi tiết trên bản vẽ.
+5. Mỗi chi tiết chỉ một dấu + nhỏ ở một đầu nối; đầu kia để trống. Dấu phải nằm trong vật liệu, tránh lỗ và đường đánh dấu.
+6. Chiều mặt của cả hai nửa L và M phải phù hợp khối gốc. Người dùng nhấn mạnh toàn bộ cặp M bị ngược, không chỉ một nửa; bản 2.10 chỉ thay đổi cách giữ chiều của M, các phần khác giữ nguyên.
+7. Thành trong T đã có xử lý lật và nắn hai đầu nối thành đoạn thẳng; không tự bỏ các xử lý đã được duyệt. Đáy có lựa chọn LatDay, giữ nguyên ý nghĩa hiện tại.
+
+MÃ CHI TIẾT
+DAY=D, DAI=V, LED=L, NGOAI=N, TRONG=T, TREN=M. Có hậu tố người dùng, thường A. Đáy nguyên: tổng 11 chi tiết; đáy tách đôi: 12 chi tiết.
+
+CÁC SỬA LỖI QUAN TRỌNG
+2.4: Rhino 9 JoinBreps([một mặt đáy có lỗ hợp lệ]) có thể làm hỏng trims. Hàm split_with_curves sao chép thẳng khi chỉ có một Brep thay vì JoinBreps. Sửa đóng biên T sau nắn đầu; kiểm tra đáy hợp lệ.
+2.5: bỏ % khỏi chữ trên bản vẽ; dấu + một đầu; bỏ mirror L cưỡng bức.
+2.6: L dùng điểm thứ ba để nhận ra Unroller phản chiếu, không chỉ xoay theo hai điểm.
+2.7: khi Unroller bỏ TextDot _join_head ở TRONG.1, khôi phục riêng dấu đầu nối từ cạnh tương ứng. Không bịa điểm giữ chiều/cạnh cắt nếu chúng mất.
+2.8: khối 16 có a=b trên dải M, hướng dịch bằng 0 làm hai nửa chồng nhau. Thêm hướng dự phòng và tách theo hộp bao nếu vòng thử không đủ.
+2.9: khối 26 có đường đi theo đi qua hai mặt nhỏ và trả ra nhiều đoạn. Nhóm bằng Unroller.FollowingGeometryIndex, nối lại, kiểm tra không mất chiều dài/độ kín. Không chỉ đếm số đường trả ra.
+2.10: cả cặp M của khối 41 ngược. top_anchors lấy ba điểm trong vật liệu trên mọi mặt bằng tâm mặt mesh, tránh interior_anchor chỉ kiểm tra Faces[0] làm trùng điểm. align_source_frame kiểm tra handedness cho TREN như LED. Các role khác không thay đổi.
+
+BẰNG CHỨNG KIỂM THỬ CŨ
+- verify_M_orientation.json: khối 41, đủ 12 chi tiết; cả hai nửa M được sửa chiều; 8 tư thế quay/đảo pháp tuyến; các role ngoài M giữ nguyên; mô hình đang mở không bị sửa; xuất headless 72 đối tượng.
+- verify_26_fix.json: tái hiện lỗi cũ và chạy thành công khối 26, đủ hai end_cuts trên mỗi dải, L/M không chồng.
+- verify_missing_head.json: tái hiện và sửa lỗi mất _join_head; đúng một dấu + mỗi chi tiết; L đúng chiều; có trường hợp trải gần đúng.
+- verify_overlap_fix.json và verify_layout_fallback.json: sửa khối 16 và hướng dịch suy biến.
+- verify_five_mat_percent_labels.json: bề mặt cong có lệch khoảng 3.09%, nhãn không chứa %/~.
+Các kết quả này đã có từ lần sửa trước. Ngày sao lưu chỉ kiểm tra cú pháp, tính đủ file và tính nhất quán; không tự nhận đã chạy lại Rhino hình học.
+
+DỮ LIỆU VÀ GIỚI HẠN
+- archive/chat/conversation.json và .txt chứa các tin nhắn người dùng/trợ lý truy xuất được (snapshot trong lúc chuyển dự án), không chứa suy luận nội bộ hay log công cụ.
+- 12 ảnh từng đính kèm đều trỏ tới Temp đã mất; archive/images/manifest.json ghi rõ thiếu. Bản lưu chữ không thay thế bản nhị phân ảnh.
+- Không đưa mô hình công trình .3dm và tài nguyên trang trí vào gói code đã thống nhất. Cần chuyển mô hình cần kiểm thử riêng nếu làm việc trên máy khác.
+- Các GUID đối tượng và đường dẫn trong tests/historical là của file/máy cũ. Không thể coi các test đó là portable. Dùng tests/verify_in_rhino.py và chọn khối trên máy mới.
+- Cấu hình ví dụ chép từ máy cũ; BatDau=41, ChoPhepGanDung=true, RebuildTruoc=false tại ngày đóng gói. Đây là lựa chọn đang lưu, không tự bật rebuild khi người dùng không yêu cầu.
+
+BƯỚC TIẾP THEO TRÊN MÁY MỚI
+Clone repo, đọc README và tài liệu này, mở Rhino và file công trình cần thiết, chạy script chính hoặc bài kiểm tra portable. Khi người dùng yêu cầu sửa, chỉ thay phần thuộc phạm vi họ nêu, sao lưu trước khi cài. Nếu chưa có yêu cầu mới, không tự thay thuật toán.

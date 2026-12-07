@@ -1,0 +1,16 @@
+[
+  {
+    "source": "D:\\MANH HUNG\\LINH TINH\\ISO RHINO BOC TACH\\py\\tron\\MHBocVoronoi5Mat.py",
+    "destination": "src/MHBocVoronoi5Mat.py",
+    "sha256": "56e217bdc9ee2cb17fa0d6828f3df294965352cd24a84d6cbe8783b6eca64017",
+    "packaged_sha256": "9c98d5d80965ef0be9d04f0476b829528119a26c16c4b6aa4ff72d8cdbac8ed0",
+    "normalization": "UTF-8 without BOM, LF line endings; source file on old machine unchanged."
+  },
+  {
+    "source": "D:\\MANH HUNG\\LINH TINH\\ISO RHINO BOC TACH\\py\\MHBocVoronoi.py",
+    "destination": "src/MHBocVoronoi.py",
+    "sha256": "b87ac0e65b1396fe37844ff993f741b81dd2fcab994ed6ea5603b3fca10c588f",
+    "packaged_sha256": "b87ac0e65b1396fe37844ff993f741b81dd2fcab994ed6ea5603b3fca10c588f",
+    "normalization": "UTF-8 without BOM, LF line endings; source file on old machine unchanged."
+  }
+]

@@ -1,0 +1,28 @@
+TIẾP TỤC DỰ ÁN TRÊN MÁY KHÁC
+
+1. Cài Git (hoặc GitHub Desktop), Codex và Rhino tương ứng.
+2. Đăng nhập tài khoản GitHub có quyền đọc repo riêng tư dragon2000yb/mh-rhino-voronoi.
+3. GitHub Desktop: File > Clone repository, chọn URL, nhập https://github.com/dragon2000yb/mh-rhino-voronoi.git và chọn thư mục lưu.
+   Hoặc dùng terminal:
+   git clone https://github.com/dragon2000yb/mh-rhino-voronoi.git
+4. Mở thư mục mh-rhino-voronoi trong Codex. Gửi: Đọc AGENTS.md và docs/BAN_GIAO.txt, rồi tiếp tục dự án MH Rhino Voronoi.
+5. Mở file .3dm cần làm trong Rhino; dùng RunPythonScript để chọn src/MHBocVoronoi5Mat.py.
+6. Nếu cần cấu hình cũ, copy file config/MHBocVoronoi5Mat.settings.example.json sang src/MHBocVoronoi5Mat.settings.json. Kiểm tra lại đơn vị mm, thông số lỗ và chế độ trải gần đúng trước khi cắt.
+
+CẬP NHẬT SAU NÀY
+Commit = ghi một phiên bản vào lịch sử Git trên máy. Push = gửi các commit lên GitHub. Clone = tải repo lần đầu. Pull = lấy các commit mới về repo đã có.
+
+Trước khi làm ở một máy: Fetch/Pull trong GitHub Desktop, khi chưa có thay đổi cục bộ. Sau khi sửa: xem Changes, nhập Summary, Commit to main, rồi Push origin. Tránh cùng sửa một file trên hai máy mà chưa push/pull.
+
+Nếu dùng terminal (đang ở thư mục repo):
+   git status
+   git pull --ff-only
+   [sửa và kiểm thử]
+   git add <các-file-đã-xem-lại>
+   git commit -m "Mô tả thay đổi"
+   git push
+
+Không nhập mật khẩu, API key hoặc token vào chat. Git/GitHub Desktop có thể mở trình duyệt đăng nhập; hoàn tất trên trang GitHub chính thức. Repo riêng tư chỉ hiện cho tài khoản được cấp quyền.
+
+LƯU CHAT
+Bản archive/chat giúp đọc lại chữ, không tự tái tạo chat gốc trong ứng dụng. Các ảnh cũ đã mất bản gốc tạm. Bản bàn giao giúp một chat mới hiểu yêu cầu và sửa tiếp. Máy mới cần có mô hình .3dm riêng vì repo không chứa mô hình công trình.
